@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mandar Kumbhare — Supply Chain & Procurement</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ed;
+    --accent: #c8a96e;
+    --accent2: #2d4a6b;
+    --gray: #888;
+    --card-bg: #111;
+    --border: rgba(200,169,110,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.12s, width 0.2s, height 0.2s;
+    transform: translate(-13px, -13px);
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gray); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 3rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(100px, 18vw, 260px);
+    font-weight: 800;
+    color: rgba(255,255,255,0.025);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-left { position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent);
+    border: 0.5px solid var(--accent);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 1.8rem;
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-desc {
+    font-size: 1rem; color: rgba(245,242,237,0.65); line-height: 1.8;
+    max-width: 420px; margin-bottom: 2.5rem;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: var(--black);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.85rem 2rem; border: none; border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,169,110,0.35); }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.85rem 2rem; border: 0.5px solid rgba(245,242,237,0.3); border-radius: 2px;
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 1.2rem;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.2rem 1.8rem;
+    min-width: 200px; text-align: right;
+    transition: border-color 0.25s;
+  }
+  .stat-card:hover { border-color: var(--accent); }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--gray); letter-spacing: 0.08em; margin-top: 4px; }
+
+  section { padding: 5rem 3rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.2rem; margin-bottom: 3rem;
+  }
+  .section-num {
+    font-family: 'Syne', sans-serif; font-size: 0.72rem;
+    color: var(--accent); letter-spacing: 0.18em;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800; line-height: 1.1;
+  }
+  .section-line { flex: 1; height: 0.5px; background: var(--border); }
+
+  #experience { background: #0d0d0d; }
+  .exp-grid { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 2rem; padding: 2rem 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.07);
+    transition: background 0.2s;
+  }
+  .exp-item:hover { background: rgba(200,169,110,0.03); }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-date { font-size: 0.75rem; color: var(--accent); letter-spacing: 0.08em; padding-top: 4px; }
+  .exp-company {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 0.2rem;
+  }
+  .exp-role { font-size: 0.82rem; color: var(--gray); letter-spacing: 0.06em; margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li {
+    font-size: 0.87rem; color: rgba(245,242,237,0.7);
+    line-height: 1.6; padding-left: 1rem; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--accent); font-size: 0.75rem; top: 2px;
+  }
+  .highlight { color: var(--accent); font-weight: 500; }
+
+  #skills { background: var(--black); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    border: 0.5px solid var(--border);
+  }
+  .skill-block {
+    padding: 2rem; border: 0.5px solid var(--border);
+    transition: background 0.25s; position: relative; overflow: hidden;
+  }
+  .skill-block::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .skill-block:hover::before { transform: scaleX(1); }
+  .skill-block:hover { background: rgba(200,169,110,0.05); }
+  .skill-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .skill-category {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.8rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    font-size: 0.72rem; color: rgba(245,242,237,0.6);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    padding: 0.25rem 0.6rem; border-radius: 2px; letter-spacing: 0.04em;
+  }
+
+  #education { background: #0d0d0d; }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card {
+    border: 0.5px solid var(--border); padding: 2rem; border-radius: 4px;
+    position: relative; overflow: hidden; transition: border-color 0.25s;
+  }
+  .edu-card:hover { border-color: var(--accent); }
+  .edu-degree { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .edu-school { font-size: 0.82rem; color: var(--gray); margin-bottom: 0.3rem; }
+  .edu-meta { display: flex; gap: 1rem; margin-top: 1rem; }
+  .edu-badge { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 2px; }
+  .badge-gold { background: rgba(200,169,110,0.15); color: var(--accent); }
+  .badge-blue { background: rgba(45,74,107,0.3); color: #7aa8d4; }
+
+  #contact {
+    background: var(--black); border-top: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 2rem;
+  }
+  .contact-left h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; margin-bottom: 0.5rem;
+  }
+  .contact-left p { font-size: 0.85rem; color: var(--gray); }
+  .contact-links { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-end; }
+  .contact-link {
+    font-size: 0.82rem; color: rgba(245,242,237,0.6);
+    text-decoration: none; letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 0.5rem; transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--accent); }
+  .contact-link .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  @media (max-width: 700px) {
+    #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero-right { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+    .stat-card { min-width: 140px; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 3.5rem 1.5rem; }
+    #contact { padding: 3rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    .contact-links { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<nav>
+  <div class="nav-logo">MK</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-text">SCM</div>
+  <div class="hero-left">
+    <div class="hero-tag">Supply Chain &amp; Procurement</div>
+    <h1 class="hero-name">Mandar<br><span>Kumbhare</span></h1>
+    <p class="hero-desc">MBA &amp; Engineering graduate specialising in supply chain planning, global procurement, and process optimisation — driving measurable cost savings and operational excellence.</p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">€3M</div>
+      <div class="stat-label">Identified inventory savings</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">€35K+</div>
+      <div class="stat-label">Procurement cost savings</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Years procurement experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Global plants — CAPEX project</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">01 /</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-grid">
+
+    <div class="exp-item">
+      <div class="exp-date">Apr 2026 – Present</div>
+      <div>
+        <div class="exp-company">Carl Zeiss Vision International GmbH</div>
+        <div class="exp-role">Master Thesis — Supply Chain &amp; Logistics · Aalen, Germany</div>
+        <ul class="exp-bullets">
+          <li>Designed a <span class="highlight">Global Spare Parts Hub Strategy</span> for inventory optimisation, cash flow improvement and TCO reduction using inventory pooling.</li>
+          <li>Developed a <span class="highlight">52-week inventory simulation</span>, defining safety stock, ROP, and max inventory based on demand and lead times.</li>
+          <li>Identified potential savings of approximately <span class="highlight">€3M</span> through inventory optimisation, improving working capital and reducing TCO.</li>
+          <li>Analysed consumption and warehouse inventory data across global manufacturing plants, identifying demand patterns and inefficiencies.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Dec 2025 – Apr 2026</div>
+      <div>
+        <div class="exp-company">Carl Zeiss Vision International GmbH</div>
+        <div class="exp-role">Global Procurement Intern · Aalen, Germany</div>
+        <ul class="exp-bullets">
+          <li>Led RFQ processes and supplier selection across <span class="highlight">Europe and Asia</span>, achieving <span class="highlight">€20K cost savings</span> through sourcing and negotiation.</li>
+          <li>Managed project procurement for a mass production project, delivering <span class="highlight">€15K savings</span> through commercial negotiation.</li>
+          <li>Led <span class="highlight">CAPEX PO approval digitisation</span> across 7 plants, reducing cycle time from 2–3 days to real-time (>€150K in approvals).</li>
+          <li>Built a KPI-based supplier evaluation framework, consolidating 4 templates into one master, improving decision-making consistency.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Feb 2025 – Apr 2025</div>
+      <div>
+        <div class="exp-company">Meyer Werft</div>
+        <div class="exp-role">Project Intern · Wismar, Germany</div>
+        <ul class="exp-bullets">
+          <li>Supported <span class="highlight">50+ engineering work packages</span> via Monday.com for a Disney client, ensuring delivery transparency and compliance.</li>
+          <li>Developed <span class="highlight">KPI dashboards</span> in Excel and Power BI to monitor task completion, resource allocation and performance metrics.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Jun 2021 – Jun 2024</div>
+      <div>
+        <div class="exp-company">JSW Steel Pvt Ltd</div>
+        <div class="exp-role">Procurement Engineer · India</div>
+        <ul class="exp-bullets">
+          <li>Managed end-to-end <span class="highlight">Procure-to-Pay (P2P)</span> process including PR, RFQ, PO, and GRN in SAP ERP.</li>
+          <li>Led supplier selection and evaluation based on quality, cost, and delivery KPIs, contributing to supplier development.</li>
+          <li>Conducted <span class="highlight">market analysis and cost benchmarking</span> to identify contract bundling and cost reduction opportunities.</li>
+          <li>Collaborated cross-functionally with procurement, production, and quality teams to align supplier strategies and drive cost optimisation.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">02 /</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-icon">⚙</div>
+      <div class="skill-category">Procurement &amp; Sourcing</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Strategic Sourcing</span>
+        <span class="skill-tag">RFQ / RFI / RFP</span>
+        <span class="skill-tag">Supplier Selection</span>
+        <span class="skill-tag">Negotiation</span>
+        <span class="skill-tag">Contract Management</span>
+        <span class="skill-tag">Make-or-Buy Analysis</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">◈</div>
+      <div class="skill-category">Supply Chain &amp; Planning</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Inventory Management</span>
+        <span class="skill-tag">Safety Stock</span>
+        <span class="skill-tag">ROP</span>
+        <span class="skill-tag">Replenishment Planning</span>
+        <span class="skill-tag">Demand Analysis</span>
+        <span class="skill-tag">TCO</span>
+        <span class="skill-tag">Inventory Pooling</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">▲</div>
+      <div class="skill-category">Data &amp; Analytics</div>
+      <div class="skill-tags">
+        <span class="skill-tag">KPI Tracking</span>
+        <span class="skill-tag">Cost Benchmarking</span>
+        <span class="skill-tag">Scenario Analysis</span>
+        <span class="skill-tag">Excel (Advanced)</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Dashboard Development</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">◻</div>
+      <div class="skill-category">Systems &amp; Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SAP ERP (MM)</span>
+        <span class="skill-tag">Microsoft Excel</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Monday.com</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">◉</div>
+      <div class="skill-category">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">English — C2</span>
+        <span class="skill-tag">German — B1</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-icon">★</div>
+      <div class="skill-category">Core Strengths</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Analytical Thinking</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Ownership Mindset</span>
+        <span class="skill-tag">Adaptability</span>
+        <span class="skill-tag">Attention to Detail</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-header">
+    <span class="section-num">03 /</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">MBA &amp; Engineering — Lean Management</div>
+      <div class="edu-school">Hochschule für Technik und Wirtschaft Berlin, Germany</div>
+      <div class="edu-meta">
+        <span class="edu-badge badge-gold">Grade 1.7</span>
+        <span class="edu-badge badge-blue">Oct 2024 – Sep 2026</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Bachelor of Engineering — Electronics</div>
+      <div class="edu-school">GH Raisoni College of Engineering, Nagpur, India</div>
+      <div class="edu-meta">
+        <span class="edu-badge badge-gold">Grade 2.2</span>
+        <span class="edu-badge badge-blue">Jun 2015 – May 2019</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-left">
+    <h3>Let's connect.</h3>
+    <p>Open to supply chain, procurement, and operations roles in Germany &amp; Europe.</p>
+  </div>
+  <div class="contact-links">
+    <a href="mailto:mandarkumbhare11@gmail.com" class="contact-link">
+      <span class="dot"></span> mandarkumbhare11@gmail.com
+    </a>
+    <a href="tel:+4915510176220" class="contact-link">
+      <span class="dot"></span> (+49) 155 1017 6220
+    </a>
+    <a href="https://www.linkedin.com/in/mandar-kumbhare" target="_blank" class="contact-link">
+      <span class="dot"></span> LinkedIn Profile
+    </a>
+    <span class="contact-link" style="cursor:default; color:var(--gray);">
+      <span class="dot"></span> Aalen, Germany
+    </span>
+  </div>
+</section>
+
+<script>
+  const cur = document.getElementById('cur');
+  const ring = document.getElementById('curRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cur.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+  function animRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.style.opacity = 1; });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.exp-item, .skill-block, .edu-card, .stat-card').forEach(el => {
+    el.style.opacity = 0;
+    el.style.transition = 'opacity 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
